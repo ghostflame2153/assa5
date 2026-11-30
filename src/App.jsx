@@ -354,7 +354,7 @@ const searchBooks = visibleBooks.filter((book) => {
         <ul>
           {searchBooks.map((book) => (
             <li key={book.id}>
-              #{bookId(book)}- "{book.title}" by {book.author}{' '}
+              #{bookId(book)}- "{book.title}" by {book.author}{' '} <br />
               {bookButtons(book)}
             </li>
           ))}

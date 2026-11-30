@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import "./styles.css";
 import initialBooks from '../data/books.json';
 
@@ -148,9 +148,58 @@ function AddBook({ onAddBook }){
     </div>
   );
 }
+
+//Opens a new tab using the book as a new tab focus. 
+function BookFocus({ book, isFocus = false }) {
+  function handleOpenNewTab() {
+    const newTab = `${window.location.origin}${window.location.pathname}?bookId=${book.id}`;
+    window.open(newTab, '_blank');
+  }
+
+  if (isFocus) {
+    if (!book) {
+      return (
+        <div>
+          <h2>Book not found</h2>
+          <button type="button" onClick={() => window.close()}>
+            Close Tab
+          </button>
+        </div>
+      );
+    }
+
+    return (
+      <div className="bookFocustab">
+        <h1>{book.title}</h1>
+        <h3>by {book.author}</h3>
+        <hr />
+        <p>Genre: {book.genre || 'N/A'}</p>
+        <p>Rating: {book.rating ? `${book.rating}/5` : 'Not rated!'}</p>
+        <p>Additional Info: {book.info || 'N/A'}</p>
+        <button type="button" onClick={() => window.close()}>
+          Close Tab
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <button type="button" onClick={handleOpenNewTab}>
+      Open in New Tab
+    </button>
+  );
+}
+
   function Books() {
 
-  const [books, setBooks] = useState(initialBooks);
+  const [books, setBooks] = useState(() => {
+  const savedBooks = localStorage.getItem('myBooks');
+  return savedBooks ? JSON.parse(savedBooks) : initialBooks;
+});
+
+useEffect(() => {
+  localStorage.setItem('myBooks', JSON.stringify(books));
+}, [books]);
   const [submittedSearch, setSubmittedSearch] = useState('');
   const [searchType, setSearchType] = useState('all');
   
@@ -219,102 +268,106 @@ function bookId(book){
 }
 function bookButtons(book) {
   if (book.id <= 2) return null;
-  
+
   return (
-
-      <>
-        <button type="button" onClick={() => bookManage(book.id)}>
-          Delete Book
-        </button>{' '}
-        <button type="button" onClick={() => toggleRating(book.id)}>
-          {book.showRating ? 'Hide Rating' : 'Rate'}
-        </button>
+    <>
+      <button type="button" onClick={() => bookManage(book.id)}>
+        Delete Book
+      </button>{' '}
+      <button type="button" onClick={() => toggleRating(book.id)}>
+        {book.showRating ? 'Hide Rating' : 'Rate'}
+      </button>{' '}
       <button type="button" onClick={() => toggleInfo(book.id)}>
-          {book.showInfo ? 'Hide Info' : 'More Info'}
-        </button>
+        {book.showInfo ? 'Hide Info' : 'More Info'}
+      </button>{' '}
+      <BookFocus book={book} />
 
-        {book.showRating && (
-          <span style={{ marginLeft: '8px' }}>
-            {displayRate(book.rating)}{' '}
-            {[1, 2, 3, 4, 5].map((num) => (
-              <button
-                key={num}
-                type="button"
-                onClick={() => bookRate(book.id, num)}
-              >
-                {num}
-              </button>
-            ))}
-          </span>
-        )}
-        {book.showInfo && (
+      {book.showRating && (
+        <span style={{ marginLeft: '8px' }}>
+          {displayRate(book.rating)}{' '}
+          {[1, 2, 3, 4, 5].map((num) => (
+            <button
+              key={num}
+              type="button"
+              onClick={() => bookRate(book.id, num)}
+            >
+              {num}
+            </button>
+          ))}
+        </span>
+      )}
+
+      {book.showInfo && (
         <div style={{ marginTop: '4px' }}>
           <p>Genre: {book.genre || 'None'}</p>
           <p>Info: {book.info || 'None'}</p>
           <p>Rating: {book.rating ? `${book.rating}/5` : 'None'}</p>
         </div>
-)}
-      </>
-    );
-  }
-
-
-const visibleBooks = books.length > 2 ? books.slice(2) : books;
-
-const searchBooks = visibleBooks.filter ((book) => {
-  const query = submittedSearch.toLowerCase().trim();
-  if (!query) return true; 
-  if (searchType ==='title') {
-    return book.title.toLowerCase().includes(query);
-  }
-  if (searchType === 'author') {
-    return book.author.toLowerCase().includes(query);
-  }
-  if (searchType === 'genre'){
-    return book.genre.toLowerCase().includes(query);
-  }
-  if (searchType === 'rating'){
-    return book.rating !=null && String(book.rating).includes(query)
-  }
-
-  return true;
-  
-});
-
-
-
-  return (
-      <>
-    <SearchBar submittedSearch={submittedSearch}
-    onSearch={handleApplySearch}
-
-  />
-      <h1>My Books: </h1>
-<AddBook onAddBook={bookAdd} />
- 
-        {books.length <= 2 ? (
-          <EmptyBooks onReset={handleResetBooks} isSearching={false} />
-        ): searchBooks.length === 0 ? (
-          <EmptyBooks onReset={() => handleApplySearch ("","all")} isSearching={true} />
-        ) : (
-      <ul>
-
-        {searchBooks.map((book) => ( <li key={book.id}> #{bookId(book)}- "{book.title}" by {book.author}{''}
-          {bookButtons(book)}
-          </li>
-        ))}
-      </ul>
-        )}
+      )}
     </>
   );
 }
 
-  
-      export default function App(){
-        return (
-          <main>
-            <Books />
-          </main>
-        );
-      
+const focus = new URLSearchParams(window.location.search);
+const focusedBookId = focus.get('bookId');
+
+if (focusedBookId) {
+    const selectedBook = books.find((b) => String(b.id) === focusedBookId);
+    return <BookFocus book = {selectedBook} isFocus={true} />;
+}
+
+const visibleBooks = books.length > 2 ? books.slice(2) : books;
+
+const searchBooks = visibleBooks.filter((book) => {
+    const query = submittedSearch.toLowerCase().trim();
+    if (!query) return true;
+    if (searchType === 'title') {
+      return book.title.toLowerCase().includes(query);
     }
+    if (searchType === 'author') {
+      return book.author.toLowerCase().includes(query);
+    }
+    if (searchType === 'genre') {
+      return book.genre.toLowerCase().includes(query);
+    }
+    if (searchType === 'rating') {
+      return book.rating != null && String(book.rating).includes(query);
+    }
+
+    return true;
+  });
+
+  return (
+    <>
+      <SearchBar
+        submittedSearch={submittedSearch}
+        onSearch={handleApplySearch}
+      />
+      <h1>My Books: </h1>
+      <AddBook onAddBook={bookAdd} />
+
+      {books.length <= 2 ? (
+        <EmptyBooks onReset={handleResetBooks} isSearching={false} />
+      ) : searchBooks.length === 0 ? (
+        <EmptyBooks onReset={() => handleApplySearch('', 'all')} isSearching={true} />
+      ) : (
+        <ul>
+          {searchBooks.map((book) => (
+            <li key={book.id}>
+              #{bookId(book)}- "{book.title}" by {book.author}{' '}
+              {bookButtons(book)}
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <main>
+      <Books />
+    </main>
+  );
+}

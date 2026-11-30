@@ -133,19 +133,24 @@ function AddBook({ onAddBook }){
 
   );
 }
+
+  function EmptyBooks({ onReset, isSearching }) {
+  return (
+    <div style={{ marginTop: '16px' }}>
+      <p>
+        {isSearching
+          ? "No books match the search."
+          : "No Books Available"}
+      </p>
+      <button type="button" onClick={onReset}>
+        {isSearching ? "Clear Search" : "Refresh Books"}
+      </button>
+    </div>
+  );
+}
   function Books() {
 
   const [books, setBooks] = useState(initialBooks);
-  //[
-  //  {id:1, title: "TitleTest",author: "AuthorTest", genre:"SciFi", info:"Other"},
-  //  {id:2, title: "TitleTest2", author: "AuthorTest2", genre:"Fantasy", info:"Other"}
-/*
-  const [title, setTitle] = useState('');
-  const [author, setAuthor] = useState('');
-  const [genre, setGenre] = useState('');
-  const [info, setInfo] = useState('');
-   const [error, setError] = useState('');
-  //]);*/
   const [submittedSearch, setSubmittedSearch] = useState('');
   const [searchType, setSearchType] = useState('all');
   
@@ -154,40 +159,6 @@ function AddBook({ onAddBook }){
     setSubmittedSearch(query);
     setSearchType(type);
   }
-/*
-      Made search into its own component: Left here for reference
-
-
-  function handleSearchSubmit(e) {
-  e.preventDefault();
- if (!search.trim()){
- setSubmittedSearch('');
- return;
-}
-const choice = window.prompt(
-  "Choose the type you would like to search: Title, Author, Genre, or Rating!"
-);
-
-if (choice === null) return;
-
-const formattedWindow = choice.toLowerCase().trim();
-const validType = ['title', 'author', 'genre', 'rating'];
-
-if (!validType.includes(formattedWindow)) {
- alert("Sorry, please try again (invalid)");
- return;
-}
-
-setSearchType(formattedWindow);
-setSubmittedSearch(search);
- }
-
-function handleClearSearch() {
-  setSearch('');
-  setSubmittedSearch('');
-}
-
-*/
 
 function bookAdd(newBookInput) {
 
@@ -204,10 +175,6 @@ function bookAdd(newBookInput) {
     };
 
     setBooks([...books, newBook])
-    /*setTitle('');
-    setAuthor('');
-    setInfo('');
-    setGenre('');*/
 }
 function bookManage(idToRemove){
   if (idToRemove <= 2) return;
@@ -216,7 +183,11 @@ function bookManage(idToRemove){
   if (!isConfirmed) return;
   setBooks(books.filter((book) => book.id !== idToRemove));
 }
-
+function handleResetBooks() {
+  setBooks(initialBooks);
+  setSubmittedSearch('');
+  setSearchType('all');
+}
 function toggleInfo(idToToggle){
   setBooks(
     books.map((book) =>
@@ -287,6 +258,7 @@ function bookButtons(book) {
     );
   }
 
+
 const visibleBooks = books.length > 2 ? books.slice(2) : books;
 
 const searchBooks = visibleBooks.filter ((book) => {
@@ -313,68 +285,18 @@ const searchBooks = visibleBooks.filter ((book) => {
 
   return (
       <>
-      {/*
-          More from when search was part of Book
-
-    <form onSubmit={handleSearchSubmit}>
-      <input 
-      type="text"
-     placeholder="Search by title, genre, or rating!"
-      value={search}
-      onChange={(e) => setSearch(e.target.value)}
-      />
-      <button type="submit">Submit</button>
-      {submittedSearch && (
-        <button type="button" onClick={handleClearSearch}>
-          Clear
-          </button>
-      )}
-      </form>
-      </div>
-  */}
-  
     <SearchBar submittedSearch={submittedSearch}
     onSearch={handleApplySearch}
 
   />
       <h1>My Books: </h1>
 <AddBook onAddBook={bookAdd} />
-
-      {/*
-      <form onSubmit={bookAdd}>
-      <input 
-        type="text"
-        placeholder="Title"
-        value={title}
-        onChange={(e) =>{ setTitle(e.target.value);
-        if (error) setError('');}}
-        />
-
-        <input 
-        type="text"
-        placeholder="Author"
-        value={author}
-        onChange={(e) => {setAuthor(e.target.value);
-        if (error) setError('');
-        }}
-        />
-         <input
-          type="text"
-          placeholder="Genre(optional)"
-          value={genre}
-          onChange={(e) => setGenre(e.target.value)}
-        />
-        
-         <input
-          type="text"
-          placeholder="Additional Info (optional)"
-          value={info}
-          onChange={(e) => setInfo(e.target.value)}
-        />
-        <button type="submit"> Add New Book</button>
-        {error && <p style={{ color: 'red' }}>{error}</p>}
-        </form>
-      */}
+ 
+        {books.length <= 2 ? (
+          <EmptyBooks onReset={handleResetBooks} isSearching={false} />
+        ): searchBooks.length === 0 ? (
+          <EmptyBooks onReset={() => handleApplySearch ("","all")} isSearching={true} />
+        ) : (
       <ul>
 
         {searchBooks.map((book) => ( <li key={book.id}> #{bookId(book)}- "{book.title}" by {book.author}{''}
@@ -382,6 +304,7 @@ const searchBooks = visibleBooks.filter ((book) => {
           </li>
         ))}
       </ul>
+        )}
     </>
   );
 }

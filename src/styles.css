@@ -25,6 +25,10 @@ html{
     #root{
         max-width: 50vw;
     }
+
+  .book-actions {
+    padding-left: 10vw;
+  }
 }
 body {
     min-height: 100vh; 

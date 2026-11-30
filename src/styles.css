@@ -26,9 +26,11 @@ html{
         max-width: 50vw;
     }
 
-  .book-actions {
+/*  .book-actions {
     padding-left: 10vw;
-  }
+  } 
+  Might do something like this later. But for now, it works.   
+  */
 }
 body {
     min-height: 100vh; 

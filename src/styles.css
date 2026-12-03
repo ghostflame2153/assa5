@@ -33,6 +33,10 @@ html{
     .nav li, .nav a{
         white-space: nowrap;
     }
+    .nav a.active, .nav a[aria-current="page"] {
+        background-color: black;
+        color:white;
+    }
 }
 @media (min-width:768px){
     html{

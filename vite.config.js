@@ -5,7 +5,7 @@ import { resolve } from 'path';
 export default defineConfig({
   base: '/assa5/',
   plugins: [react()],
-  build: {
+/*  build: {
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
@@ -13,7 +13,7 @@ export default defineConfig({
         top: resolve(__dirname, 'top.html'),
       },
     },
-  },
+  },  */
   test: {
     environment: "jsdom",
     setupFiles: "./src/test-setup.js"

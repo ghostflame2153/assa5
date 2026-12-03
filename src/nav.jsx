@@ -1,10 +1,12 @@
+import { NavLink } from 'react-router';
+
 export default function Nav() {
   return (
-    <nav className="nav">
+    <nav className="nav" aria-label="Main navigation">
       <ul>
-        <li><a href="./index.html">Main</a></li>
-        <li><a href="./about.html">About</a></li>
-        <li><a href="./top.html">Top Books</a></li>
+        <li><NavLink to="/" end>Main</NavLink></li>
+        <li><NavLink to="/top">Top</NavLink></li>
+        <li><NavLink to="/about">About</NavLink></li>
       </ul>
     </nav>
   );

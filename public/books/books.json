@@ -1,0 +1,78 @@
+[
+  {"id":"1", 
+  "title": "TitleTest",
+  "author": "AuthorTest",
+   "genre":"SciFi",
+    "info":"Other"
+  },
+  {"id":"2",
+  "title": "TitleTest2",
+   "author": "AuthorTest2",
+    "genre":"Fantasy",
+     "info":"Other"
+    },
+  {
+    "id": "3",
+    "title": "Robot Garden",
+    "author": "Mina Reed",
+    "category": "Science fiction",
+    "minutes": 240,
+    "description": "Fictional practice book for the science fiction collection."
+  },
+  {
+    "id": "4",
+    "title": "River Sketches",
+    "author": "Leo Park",
+    "category": "Art",
+    "minutes": 180,
+    "description": "Fictional practice book for the art collection."
+  },
+  {
+    "id": "5",
+    "title": "Quiet Satellites",
+    "author": "Ira Chen",
+    "category": "Science fiction",
+    "minutes": 240,
+    "description": "Fictional practice book for the science fiction collection."
+  },
+  {
+    "id": "6",
+    "title": "Small City Stories",
+    "author": "Nora Vale",
+    "category": "Fiction",
+    "minutes": 150,
+    "description": "Fictional practice book for the fiction collection."
+  },
+  {
+    "id": "7",
+    "title": "Trail Notes",
+    "author": "Ari Stone",
+    "category": "Nature",
+    "minutes": 120,
+    "description": "Fictional practice book for the nature collection."
+  },
+  {
+    "id": "8",
+    "title": "Paper Worlds",
+    "author": "Sam Finch",
+    "category": "Art",
+    "minutes": 180,
+    "description": "Fictional practice book for the art collection."
+  },
+  {
+    "id": "9",
+    "title": "Night Orchard",
+    "author": "Jules Brook",
+    "category": "Fiction",
+    "minutes": 210,
+    "description": "Fictional practice book for the fiction collection."
+  },
+  {
+    "id": "10",
+    "title": "Cloud Atlas Practice",
+    "author": "Ren Lake",
+    "category": "Nature",
+    "minutes": 90,
+    "description": "Fictional practice book for the nature collection."
+  }
+]

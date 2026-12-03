@@ -193,12 +193,17 @@ function BookFocus({ book, isFocus = false }) {
   function Books() {
 
   const [books, setBooks] = useState(() => {
-  const savedBooks = localStorage.getItem('myBooks');
+    if (typeof window !== 'undefined' && typeof window.localStorage?.getItem === 'function'){
+  const savedBooks = window.localStorage.getItem('myBooks');
   return savedBooks ? JSON.parse(savedBooks) : initialBooks;
+    }
+    return initialBooks;
 });
 
 useEffect(() => {
-  localStorage.setItem('myBooks', JSON.stringify(books));
+  if (typeof window !== 'undefined' && typeof window.localStorage?.setItem === 'function'){
+
+  localStorage.setItem('myBooks', JSON.stringify(books));}
 }, [books]);
   const [submittedSearch, setSubmittedSearch] = useState('');
   const [searchType, setSearchType] = useState('all');

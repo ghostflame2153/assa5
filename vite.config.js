@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { resolve } from 'path';
 
 export default defineConfig({
-  base: '/cs300-assa5/',
+  base: '/assa5/',
   plugins: [react()],
   build: {
     rollupOptions: {
